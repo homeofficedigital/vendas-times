@@ -1965,6 +1965,8 @@ render();
   const CLOSER_DIEGO = 'DIEGO';
   // Metas definidas aqui têm prioridade sobre a célula META da planilha
   const METAS_FIXAS = { 'Novembro/26': 500000 };
+  // Nomes diferentes na planilha para a mesma pessoa → nome usado nos times, metas e rankings
+  const ALIAS_CLOSER = { 'JOÃO': 'JOÃO PEDRO', 'JOAO': 'JOÃO PEDRO', 'JOAO PEDRO': 'JOÃO PEDRO' };
 
   const app = document.getElementById('app-main');
   const codigo = app.textContent;
@@ -2006,6 +2008,7 @@ render();
     const mapasPessoa = ['diarioCloser', 'diarioSDR', 'reembolsoCloser', 'reembolsoSDR'];
 
     live.meses.forEach(m => {
+      m.transacoes.forEach(t => { if (ALIAS_CLOSER[t.c]) t.c = ALIAS_CLOSER[t.c]; });
       let idx = D.meses.indexOf(m.label);
       if (idx === -1) {                       // mês novo (ex.: Novembro/26)
         D.meses.push(m.label);
