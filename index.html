@@ -353,6 +353,12 @@ footer{max-width:1180px;margin:0 auto;padding:0 20px 36px;font-size:12.5px;color
 /* ══ Tema Black Friday — ativo só quando o mês em foco é Novembro/26 ══════════
    Fundo escuro (preto/grafite) com detalhes em verde HOD, branco e dourado. */
 .bf-banner{display:none}
+/* ══ Tema de Natal (gorro no canto do Filtro de Período) — só quando o mês em foco é Dezembro ══ */
+.natal-deco{display:none}
+body.tema-natal .filtros{position:relative;margin-top:34px}
+body.tema-natal .natal-deco{display:block;position:absolute;inset:0;pointer-events:none;z-index:2}
+.nd-gorro{position:absolute;left:-34px;top:-44px;width:80px;height:66px;transform:rotate(-24deg);filter:drop-shadow(0 2px 2px rgba(0,0,0,.18))}
+@media(max-width:640px){.nd-gorro{left:-16px;width:60px;height:50px;top:-34px}}
 body.tema-black{
   --offwhite:#0D100C; --branco:#161A15; --mdf:#232920; --mdf-2:#323A2E;
   --tinta:#F1F4EC; --tinta-2:#A7B39F; --verde-3:#7FB86E; --verde-2:#5E9450;
@@ -456,6 +462,14 @@ body.tema-black footer{color:var(--tinta-2)}
 
   <!-- Filtros -->
   <div class="filtros" role="region" aria-label="Filtros">
+    <div class="natal-deco" aria-hidden="true"><svg width="0" height="0" style="position:absolute"><defs>
+<radialGradient id="nd-r" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#F58A8A"/><stop offset=".45" stop-color="#C8202E"/><stop offset="1" stop-color="#6E0C14"/></radialGradient>
+<radialGradient id="nd-g" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#FFF4D0"/><stop offset=".45" stop-color="#D9A441"/><stop offset="1" stop-color="#7E5714"/></radialGradient>
+<radialGradient id="nd-w" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#ECEFE8"/><stop offset="1" stop-color="#AEB6A8"/></radialGradient>
+<linearGradient id="nd-cap" x1="0" x2="1"><stop offset="0" stop-color="#8A6118"/><stop offset=".5" stop-color="#F3D58A"/><stop offset="1" stop-color="#8A6118"/></linearGradient>
+<linearGradient id="nd-hat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E0444E"/><stop offset=".6" stop-color="#C8202E"/><stop offset="1" stop-color="#8E1420"/></linearGradient>
+<radialGradient id="nd-fur" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E4E6E0"/></radialGradient>
+</defs></svg><svg class="nd-gorro" viewBox="0 0 96 80" aria-hidden="true"><path d="M12 60 C20 32 36 12 60 9 C76 7 87 18 84 34 C79 26 72 24 66 28 C54 37 50 49 48 60 Z" fill="url(#nd-hat)"/><path d="M24 40 C32 26 44 16 58 13" stroke="#F06A72" stroke-width="2.5" fill="none" opacity=".55" stroke-linecap="round"/><path d="M60 9 C76 7 87 18 84 34 C79 26 72 24 66 28" fill="#8E1420" opacity=".55"/><path d="M6 58 q5 -6 10 0 q5 -6 10 0 q5 -6 10 0 q5 -6 10 0 q5 -6 10 0 q4 4 0 12 q-5 6 -10 0 q-5 6 -10 0 q-5 6 -10 0 q-5 6 -10 0 q-5 6 -10 0 q-4 -6 0 -12 z" fill="url(#nd-fur)" stroke="#DADDD4" stroke-width=".8"/><circle cx="84" cy="38" r="8.5" fill="url(#nd-fur)" stroke="#DADDD4" stroke-width=".8"/><circle cx="81" cy="35" r="2.2" fill="#fff"/></svg></div>
     <div class="filtro">
       <label>Filtro de período — selecione um ou mais meses (somam-se automaticamente)</label>
       <div class="periodo-toggles" id="toggleMeses"></div>
@@ -1606,6 +1620,7 @@ function aplicaTemaMes(){
   const idx = mesFocoAtual();
   const bf = idx>=0 && DADOS.meses[idx]==='Novembro/26';
   document.body.classList.toggle('tema-black', bf);
+  document.body.classList.toggle('tema-natal', idx>=0 && /^Dezembro\//.test(DADOS.meses[idx]));
   if(bf){ const el = $('bfMeta'); if(el) el.textContent = fmtMoeda(DADOS.metas[idx]); }
 }
 
@@ -1964,7 +1979,7 @@ render();
   const CLOSERS_LOW = ['LOW TICKET', 'LINKEDIN'];
   const CLOSER_DIEGO = 'DIEGO';
   // Metas definidas aqui têm prioridade sobre a célula META da planilha
-  const METAS_FIXAS = { 'Novembro/26': 500000 };
+  const METAS_FIXAS = { 'Novembro/26': 500000, 'Dezembro/26': 400000 };
   // Nomes diferentes na planilha para a mesma pessoa → nome usado nos times, metas e rankings
   const ALIAS_CLOSER = { 'JOÃO': 'JOÃO PEDRO', 'JOAO': 'JOÃO PEDRO', 'JOAO PEDRO': 'JOÃO PEDRO' };
 
