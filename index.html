@@ -670,6 +670,8 @@ body.tema-black footer{color:var(--tinta-2)}
     <br><br>
     <strong>A partir de novembro/26:</strong> Closers em <strong>Time A — "Galáticos"</strong> (Portuga · líder, Luigi, Paulo, João Pedro) e <strong>Time B — "Discípulos de Lery Lery"</strong> (Larissa · líder, Rodrigo, Renan, Lauhen). Edu saiu do Time B: seus resultados seguem no Ranking de Closers e no somatório geral, fora da soma do time. SDRs em <strong>Time 1 — "Fantásticos Leads"</strong> (Rafael · líder, Beatriz, Carioca, Marcus, Gustavo) e <strong>Time 2 — "Clube das Winx"</strong> (Michelly · líder, Iasmin, Vitor, Alvaro, Carol). Novatos (João Pedro, Renan, Lauhen, Marcus e Carol) entram como Júnior. Michelly e Gustavo voltam aos times, por isso a seção Sprinters deixa de aparecer. O BOT sai do Clube das Winx — suas vendas seguem no Ranking de SDRs e no somatório geral. Meta de novembro: R$ 500.000.
     <br><br>
+    <strong>A partir de dezembro/26:</strong> Rafael, Gustavo, Iasmin, Vitor e Alvaro saíram dos times de SDR e do atingimento individual — as vendas atribuídas a eles seguem no Ranking de SDRs e no somatório geral. SDRs em <strong>Time 1 — "Fantásticos Leads"</strong> (Beatriz, Carioca, Marcus) e <strong>Time 2 — "Clube das Winx"</strong> (Michelly · líder, Carol). Closers sem mudança.
+    <br><br>
     Cada pessoa também tem uma categoria com meta individual mensal — os valores de SDR e Closer não se somam entre si (são complementares: a mesma venda é contabilizada uma vez do lado do closer e uma vez do lado do SDR).
     <div class="legenda-categorias">
       <span class="legenda-item"><span class="legenda-dot senior"></span>Sênior — meta R$ 85.000/mês</span>
@@ -993,6 +995,15 @@ const ERA_NOVEMBRO = {
   },
   sprinters: null,
 };
+// ── A partir de dezembro/26: Rafael, Gustavo, Iasmin, Vitor e Alvaro saem dos times de SDR e do
+// atingimento individual. Vendas atribuídas a eles seguem no Ranking de SDRs e no total geral.
+const SAIRAM_DEZEMBRO = ['RAFAEL','GUSTAVO','IASMIN','VITOR','ALVARO'];
+const ERA_DEZEMBRO = (() => {
+  const e = JSON.parse(JSON.stringify(ERA_NOVEMBRO));
+  SAIRAM_DEZEMBRO.forEach(n => { delete e.pessoasSdr[n]; });
+  Object.values(e.timesSdr).forEach(t => { t.membros = t.membros.filter(n => SAIRAM_DEZEMBRO.indexOf(n) < 0); });
+  return e;
+})();
 // ── Reuniões/no-show dos Sprinters, diarizado (DADOS.sprintersReunioes[idxMes][dia] = {ag, ac}) ──
 // Segue o mesmo recorte de meses/dias do restante do dashboard (st.meses, st.diaIni/diaFim).
 function sprintersDiasFiltrado(){
@@ -1033,6 +1044,8 @@ function escalaCor(valor, min, max, maiorEhMelhor){
 function idxOutubro(){ return DADOS.meses.indexOf('Outubro/26'); }
 // ── Retorna a estrutura de times vigente para um índice de mês (ou para o mês em foco atual) ──
 function estruturaParaIdx(idx){
+  const idez = DADOS.meses.indexOf('Dezembro/26');
+  if(idez>=0 && idx>=idez) return ERA_DEZEMBRO;
   const inov = DADOS.meses.indexOf('Novembro/26');
   if(inov>=0 && idx>=inov) return ERA_NOVEMBRO;
   const io = idxOutubro();
